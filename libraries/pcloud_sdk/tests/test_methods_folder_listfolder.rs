@@ -17,6 +17,7 @@ async fn test_listfolder() -> Result<()> {
         let mut qparams = HashMap::new();
         qparams.insert("path", "/the/root/path");
         qparams.insert("access_token", server_token.access_token());
+        qparams.insert("filtermeta", "folderid,fileid,name");
         server.listfolder_mock(qparams, "{\"result\": 0, \"metadata\": {\"folderid\": 1234}}")
     };
 
