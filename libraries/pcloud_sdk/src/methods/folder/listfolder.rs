@@ -88,6 +88,7 @@ impl<T: PCloudClient> GetListFolder for T {
         // enum for more info about why this is needed.
         filtermeta.push("folderid");
         filtermeta.push("fileid");
+        filtermeta.push("name");
 
         // Having two elements is also required to prevent a pcloud API bug. If we only use one
         // element, for example `filtermeta=folderid`, the response JSON is not well-formed when
@@ -128,6 +129,10 @@ mod tests {
                 assert_eq!(data.result, 0);
                 let data = data.data.unwrap();
                 assert_eq!(data.metadata.folderid, FolderID::new(4075092622));
+                assert_eq!(
+                    data.metadata.contents.as_ref().unwrap()[0].common().name.as_deref(),
+                    Some("folder one")
+                );
             }
         }
     }
