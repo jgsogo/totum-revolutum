@@ -22,7 +22,7 @@ bazel_dep(name = "rules_java", version = "9.3.0", dev_dependency = True)
 bazel_dep(name = "aspect_bazel_lib", version = "2.22.5", dev_dependency = True)
 bazel_dep(name = "rules_uv", version = "0.89.2", dev_dependency = True)
 
-RUST_VERSION = "1.90.0"
+RUST_VERSION = "1.100.1"
 
 RUST_EDITION = "2021"
 

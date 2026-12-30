@@ -31,7 +31,7 @@ pub async fn handle(
         let folder = Folder::from_str(&it).map_err(|e| anyhow!("Cannot parse input parameter 'folder': {e}"))?;
         debug!("Listfolder {it}");
         let input = ListFolderInput::new(folder);
-        let l = pcloud.listfolder(input).await?;
+        let l = pcloud.listfolder_with_filtermeta(input, vec!["name"]).await?;
         output.list_folder(&l)?;
     }
     Ok(())

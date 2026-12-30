@@ -128,6 +128,10 @@ mod tests {
                 assert_eq!(data.result, 0);
                 let data = data.data.unwrap();
                 assert_eq!(data.metadata.folderid, FolderID::new(4075092622));
+                assert_eq!(
+                    data.metadata.contents.as_ref().unwrap()[0].common().name.as_deref(),
+                    Some("folder one")
+                );
             }
         }
     }
