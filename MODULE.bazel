@@ -22,7 +22,7 @@ bazel_dep(name = "rules_java", version = "9.3.0", dev_dependency = True)
 bazel_dep(name = "aspect_bazel_lib", version = "2.22.5", dev_dependency = True)
 bazel_dep(name = "rules_uv", version = "0.89.2", dev_dependency = True)
 
-RUST_VERSION = "1.90.0"
+RUST_VERSION = "1.100.1"
 
 RUST_EDITION = "2021"
 
@@ -46,7 +46,7 @@ http_jar(
 # Python
 # ======
 #
-# Here we configure a toolchain for Python. We will use [`aspect_rules_py`](https://github.com/aspect-build/rules_py)
+# Here we configure a toolchain for Python. We will use [aspect_rules_py](https://github.com/aspect-build/rules_py)
 # for our libraries and binaries
 ########
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
@@ -99,8 +99,8 @@ use_repo(
     "crates__chrono-0.4.43",
     "crates__chrono-tz-0.10.4",
     "crates__clap-4.5.54",
-    "crates__clap-verbosity-flag-3.0.4",
     "crates__clap_complete-4.5.65",
+    "crates__clap-verbosity-flag-3.0.4",
     "crates__confy-2.0.0",
     "crates__cron-parser-0.11.2",
     "crates__data-encoding-2.10.0",
@@ -129,7 +129,7 @@ use_repo(
     "crates__ignore-0.4.25",
     "crates__ignore-files-3.0.4",
     "crates__image-0.25.9",
-    "crates__indicatif-0.18.3",
+    "crates__indicatif-0.18.2",
     "crates__itertools-0.14.0",
     "crates__kamadak-exif-0.6.1",
     "crates__lazy_static-1.5.0",
@@ -204,7 +204,7 @@ npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependenc
 npm.npm_translate_lock(
     name = "npm",
     bins = {
-        # This is basically the "bin" entry from `node_modules/<package>/package.json`
+        # This is basically the "bin" entry from "node_modules/<package>/package.json"
         "vite": [
             "vite=./bin/vite",
         ],
@@ -231,7 +231,7 @@ npm.npm_translate_lock(
 )
 use_repo(npm, "npm")
 
-pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
+pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_dependency = True)
 pnpm.pnpm(
     name = "pnpm",
     pnpm_version = "10.8.0",
@@ -258,7 +258,7 @@ use_repo(rules_ts_ext, "npm_typescript")
 #####
 # Extensions
 # ====
-#
+# 
 fetch_buildx = use_extension("//bazel/containers/buildx:extensions.bzl", "fetch_buildx")
 use_repo(fetch_buildx, "buildx_darwin_amd64", "buildx_darwin_arm64", "buildx_linux_amd64", "configure_buildx")
 
