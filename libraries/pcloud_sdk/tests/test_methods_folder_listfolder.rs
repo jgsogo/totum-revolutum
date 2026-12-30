@@ -23,7 +23,7 @@ async fn test_listfolder() -> Result<()> {
 
     let pcloud = PCloudClientImpl::new(server_token, false);
     let input = ListFolderInput::new(Folder::from_str("path:/the/root/path")?);
-    let data = pcloud.listfolder(input).await?;
+    let data = pcloud.listfolder_with_filtermeta(input, vec!["name"]).await?;
 
     assert_eq!(data.metadata.folderid, FolderID::new(1234));
 
